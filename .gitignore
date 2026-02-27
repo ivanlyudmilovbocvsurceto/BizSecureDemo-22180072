@@ -1,0 +1,20 @@
+## .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+## User secrets
+secrets.json
+
+## NuGet
+*.nupkg
+packages/
+
+## IDE
+.idea/
+*.swp
+*.swo
