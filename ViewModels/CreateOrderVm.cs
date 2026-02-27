@@ -4,7 +4,7 @@ namespace BizSecureDemo22180072.ViewModels;
 
 public class CreateOrderVm
 {
-    [Required, MaxLength(80)]
+    [Required, MaxLength(300)]
     public string Title { get; set; } = "";
 
     [Required]

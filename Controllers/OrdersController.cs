@@ -35,9 +35,9 @@ public class OrdersController : Controller
 
     public async Task<IActionResult> Details(int id)
     {
-        var uid = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        var order = await _db.Orders.FirstOrDefaultAsync(o => o.Id == id && o.UserId == uid);
-        if (order == null) return Forbid();
+        // Обърнете внимание: търсим само по Id, без проверка за собственост
+        var order = await _db.Orders.FirstOrDefaultAsync(o => o.Id == id);
+        if (order == null) return NotFound();
         return View(order);
     }
 }
