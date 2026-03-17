@@ -10,6 +10,7 @@ namespace BizSecureDemo22180072.Controllers;
 public class ReplayDemoController : Controller
 {
     private static decimal _balance = 1000m;
+    private static readonly HashSet<string> _usedNonces = new();
     private readonly AppDbContext _db;
 
     public ReplayDemoController(AppDbContext db)
@@ -31,7 +32,8 @@ public class ReplayDemoController : Controller
         {
             Balance = _balance,
             Message = TempData["Message"]?.ToString(),
-            UserId = userId
+            UserId = userId,
+            Nonce = Guid.NewGuid().ToString()
         };
 
         return View(vm);
@@ -53,6 +55,20 @@ public class ReplayDemoController : Controller
             TempData["Message"] = "Invalid token.";
             return RedirectToAction(nameof(Index));
         }
+
+        if (string.IsNullOrWhiteSpace(vm.Nonce))
+        {
+            TempData["Message"] = "Missing nonce.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (_usedNonces.Contains(vm.Nonce))
+        {
+            TempData["Message"] = "Replay attack detected. Request already used.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        _usedNonces.Add(vm.Nonce);
 
         if (vm.Amount <= 0)
         {
